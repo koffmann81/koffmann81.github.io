@@ -87,6 +87,9 @@
     prompt.textContent = q.prompt;
     questionCount.textContent = "QUESTION " + (session.index + 1) + " OF " + deck.length;
     progressFill.style.width = Math.round((session.index / deck.length) * 100) + "%";
+    $("progress-track").setAttribute("aria-valuenow", String(session.index));
+    $("next-row").hidden = !session.answers[session.index];
+    $("next-button").textContent = session.index === deck.length - 1 ? "Finish today’s quiz →" : "Next question →";
     feedback.hidden = true;
     feedback.replaceChildren();
     answerArea.replaceChildren(...q.options.map((option, i) => {
@@ -107,6 +110,7 @@
     if (saved) showAnswer(q, saved.choice, saved.correct);
   };
   const showAnswer = (q, choice, wasCorrect) => {
+    $("next-row").hidden = false;
     [...answerArea.children].forEach((button, i) => {
       button.disabled = true;
       if (i === q.answer) button.classList.add("correct");
@@ -161,6 +165,7 @@
     $("question-view").hidden = true;
     $("complete-panel").classList.add("show");
     progressFill.style.width = "100%";
+    $("progress-track").setAttribute("aria-valuenow", String(deck.length));
     questionCount.textContent = "TODAY COMPLETE";
     const score = session.answers.filter((a) => a.correct).length;
     $("score-line").textContent = score + " of " + deck.length + " correct";
@@ -176,7 +181,7 @@
     host.replaceChildren();
     const entries = Object.values(state.missed);
     $("review-empty").hidden = entries.length > 0;
-    entries.slice(0, 6).forEach((entry) => {
+    entries.forEach((entry) => {
       const topic = topics.find((item) => item.id === entry.topicId);
       const q = topic && topic.questions.find((item) => item.id === entry.questionId);
       if (!q) return;
