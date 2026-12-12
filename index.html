@@ -6,8 +6,6 @@
   <meta name="theme-color" content="#f7f8f4">
   <meta name="description" content="A thoughtful four-question quiz to build knowledge a little every day.">
   <title>Daily Learning — a little knowledge, every day</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="quiz.css" rel="stylesheet">
 </head>
 <body>
@@ -46,7 +44,7 @@
           <h2 class="question-title" id="question-title"></h2>
           <div class="answers" id="answers" role="group" aria-label="Answer choices"></div>
           <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
-          <div class="next-row"><button type="button" class="primary-button" id="next-button">Next question <span aria-hidden="true">→</span></button></div>
+          <div class="next-row" id="next-row" hidden><button type="button" class="primary-button" id="next-button">Next question →</button></div>
         </div>
         <div class="complete-panel" id="complete-panel" aria-live="polite">
           <div class="complete-icon" id="complete-icon" aria-hidden="true">✦</div>
